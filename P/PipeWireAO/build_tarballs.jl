@@ -5,12 +5,12 @@ const YGGDRASIL_DIR = "../.."
 include(joinpath(YGGDRASIL_DIR, "platforms", "microarchitectures.jl"))
 
 name = "PipeWireAO"
-version = v"4.0.12"
+version = v"4.0.13"
 
 sources = [
     GitSource(
         "https://github.com/DarrylGamroth/PipeWireAO.git",
-        "ed13443a9a0d407d1d41347b4509809dbcb9a7f9",
+        "44409856d6d1322886fd9949cfb7fb9eb6e887ab",
     ),
     DirectorySource("./bundled"),
 ]
