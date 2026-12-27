@@ -5,12 +5,12 @@ const YGGDRASIL_DIR = "../.."
 include(joinpath(YGGDRASIL_DIR, "platforms", "microarchitectures.jl"))
 
 name = "PipeWireAO"
-version = v"4.0.13"
+version = v"5.0.0"
 
 sources = [
     GitSource(
         "https://github.com/DarrylGamroth/PipeWireAO.git",
-        "44409856d6d1322886fd9949cfb7fb9eb6e887ab",
+        "337bd2bb1623747af6822b1d9c7844525a6b12fe",
     ),
     DirectorySource("./bundled"),
 ]
@@ -53,8 +53,8 @@ meson setup builddir \
     -Dlibcamera=disabled \
     -Daudiomixer=disabled \
     -Dcontrol=disabled \
-    -Daudiotestsrc=disabled \
-    -Dvideoconvert=disabled \
+    -Daudiotestsrc=enabled \
+    -Dvideoconvert=enabled \
     -Dvideotestsrc=disabled \
     -Ddbus=disabled \
     -Dflatpak=disabled \
@@ -98,12 +98,12 @@ augment_platform_block = """
     """
 
 products = [
-    LibraryProduct("libpipewire-ao-0.3", :libpipewire_ao),
-    LibraryProduct("libspa-ao", :libspa_ao, "lib/spa-ao-0.2"),
+    LibraryProduct("libpipewire-ao-5.0", :libpipewire_ao),
+    LibraryProduct("libspa-ao", :libspa_ao, "lib/spa-ao-5.0"),
     LibraryProduct(
         "libspa-support",
         :libspa_support,
-        "lib/spa-ao-0.2/support";
+        "lib/spa-ao-5.0/support";
         dont_dlopen=true,
     ),
 ]
@@ -111,8 +111,8 @@ products = [
 dependencies = []
 
 init_block = raw"""
-ENV["PIPEWIREAO_SPA_PLUGIN_DIR"] = get(ENV, "PIPEWIREAO_SPA_PLUGIN_DIR", joinpath(artifact_dir, "lib", "spa-ao-0.2"))
-ENV["PIPEWIREAO_MODULE_DIR"] = get(ENV, "PIPEWIREAO_MODULE_DIR", joinpath(artifact_dir, "lib", "pipewire-ao-0.3"))
+ENV["PIPEWIREAO_SPA_PLUGIN_DIR"] = get(ENV, "PIPEWIREAO_SPA_PLUGIN_DIR", joinpath(artifact_dir, "lib", "spa-ao-5.0"))
+ENV["PIPEWIREAO_MODULE_DIR"] = get(ENV, "PIPEWIREAO_MODULE_DIR", joinpath(artifact_dir, "lib", "pipewire-ao-5.0"))
 ENV["PIPEWIREAO_CONFIG_DIR"] = get(ENV, "PIPEWIREAO_CONFIG_DIR", joinpath(artifact_dir, "share", "pipewire-ao"))
 """
 
