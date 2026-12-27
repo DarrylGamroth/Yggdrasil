@@ -10,7 +10,7 @@ version = v"5.0.0"
 sources = [
     GitSource(
         "https://github.com/DarrylGamroth/PipeWireAO.git",
-        "0731fa21e2e3d9fb89e6048c26b1877b9be982ba",
+        "337bd2bb1623747af6822b1d9c7844525a6b12fe",
     ),
     DirectorySource("./bundled"),
 ]
