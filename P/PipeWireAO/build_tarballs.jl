@@ -10,7 +10,7 @@ version = v"5.0.0"
 sources = [
     GitSource(
         "https://github.com/DarrylGamroth/PipeWireAO.git",
-        "78cdbc3e44c43a20ce198ac79f4a74ace9f7bebd",
+        "0731fa21e2e3d9fb89e6048c26b1877b9be982ba",
     ),
     DirectorySource("./bundled"),
 ]
@@ -53,7 +53,7 @@ meson setup builddir \
     -Dlibcamera=disabled \
     -Daudiomixer=disabled \
     -Dcontrol=disabled \
-    -Daudiotestsrc=disabled \
+    -Daudiotestsrc=enabled \
     -Dvideoconvert=enabled \
     -Dvideotestsrc=disabled \
     -Ddbus=disabled \
