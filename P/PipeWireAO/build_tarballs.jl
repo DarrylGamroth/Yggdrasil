@@ -5,12 +5,16 @@ const YGGDRASIL_DIR = "../.."
 include(joinpath(YGGDRASIL_DIR, "platforms", "microarchitectures.jl"))
 
 name = "PipeWireAO"
-version = v"5.0.2"
+version = v"5.0.3"
 
 sources = [
     GitSource(
         "https://github.com/DarrylGamroth/PipeWireAO.git",
-        "5d49a9d692af7dbbc5bd06d5f3f8919081cd6953",
+        "b7e9f5c6d214f90b5adac0e939b156e23778c3b2",
+    ),
+    GitSource(
+        "https://github.com/HdrHistogram/HdrHistogram_c.git",
+        "30e9ce6ef5dcdc60f9270e1ca03c0966eaaf71d0",
     ),
     DirectorySource("./bundled"),
 ]
@@ -22,6 +26,10 @@ sources = [
 script = raw"""
 cd ${WORKSPACE}/srcdir/PipeWireAO
 atomic_patch -p1 ${WORKSPACE}/srcdir/patches/binarybuilder-compat.patch
+
+# Stage the pinned source and Meson overlay before the offline build.
+mv "${WORKSPACE}/srcdir/HdrHistogram_c" subprojects/hdr_histogram
+cp subprojects/packagefiles/hdr_histogram/meson.build subprojects/hdr_histogram/
 
 # The march tag selects the artifact but does not add compiler flags. Build
 # each x86-64 tier with the corresponding ISA while leaving aarch64 baseline
@@ -36,6 +44,8 @@ export CFLAGS="${CFLAGS} ${ISA_FLAGS}"
 export CXXFLAGS="${CXXFLAGS} ${ISA_FLAGS}"
 
 meson setup builddir \
+    --wrap-mode=nodownload \
+    -Dhdr-histogram=embedded \
     --buildtype=release \
     --cross-file=${MESON_TARGET_TOOLCHAIN} \
     --prefix=${prefix} \
